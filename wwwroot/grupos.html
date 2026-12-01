@@ -1,0 +1,342 @@
+﻿
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <meta name="description" content="Gestión de grupos académicos">
+    <title>Grupos | Gestor de Horarios</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="gh-dashboard-page gh-groups-page">
+
+    <!-- BARRA LATERAL -->
+    <aside class="gh-sidebar">
+
+        <a href="index.html" class="gh-sidebar__brand">
+            <span class="gh-sidebar__mark">GH</span>
+            <span>
+                <strong>Gestor de Horarios</strong>
+                <small>Tecnologías de la Información</small>
+            </span>
+        </a>
+
+        <div class="gh-sidebar__section">MENÚ PRINCIPAL</div>
+
+        <nav class="gh-nav">
+            <a href="index.html" class="gh-nav__link">
+                <span>▦</span> Panel principal
+            </a>
+
+            <a href="docente.html" class="gh-nav__link">
+                <span>♙</span> Docentes
+            </a>
+
+            <a href="grupos.html" class="gh-nav__link active">
+                <span>▤</span> Grupos
+            </a>
+
+            <a href="materias.html" class="gh-nav__link">
+                <span>▦</span> Materias
+            </a>
+            <a href="horarios-grupo.html" class="gh-nav__link">
+                <span>◷</span> Horarios
+            </a>
+
+        </nav>
+
+        <div class="gh-sidebar__bottom">
+            <div class="gh-sidebar__user">
+                <span class="gh-avatar">GH</span>
+                <span>
+                    <strong>Administrador</strong>
+                    <small>Administrador</small>
+                </span>
+            </div>
+
+            <button type="button" class="gh-logout" onclick="cerrarSesion()">
+                ↪ Cerrar sesión
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="gh-dashboard gh-groups-main">
+
+        <!-- ENCABEZADO -->
+        <header class="gh-topbar">
+            <div>
+                <span class="gh-eyebrow">GESTIÓN ACADÉMICA</span>
+                <h1>Administración de grupos</h1>
+            </div>
+
+            <div class="gh-topbar__profile">
+                <span class="gh-avatar gh-avatar--light">GH</span>
+                <span>Administrador</span>
+            </div>
+        </header>
+
+        <!-- INTRODUCCIÓN -->
+        <section class="gh-module__intro gh-groups-intro">
+            <div>
+                <span class="gh-eyebrow">GESTOR DE HORARIOS</span>
+                <h2>Gestión de grupos académicos</h2>
+                <p>
+                    Registra, consulta y administra los grupos de las carreras de TI.
+                </p>
+            </div>
+
+            <div class="gh-module__intro-icon">▤</div>
+        </section>
+
+        <div id="mensaje" class="alert d-none" role="alert"></div>
+
+        <!-- CONTENIDO -->
+        <div class="gh-groups-layout">
+
+            <!-- FORMULARIO -->
+            <section class="gh-module-card gh-groups-form-card">
+
+                <div class="gh-module-card__heading">
+                    <span class="gh-eyebrow">REGISTRO ACADÉMICO</span>
+                    <h2 id="tituloFormulario">Nuevo grupo</h2>
+                    <p>Completa los datos para registrar un grupo.</p>
+                </div>
+
+                <form id="formGrupo" novalidate>
+
+                    <input type="hidden" id="idGrupo" value="0">
+
+                    <div class="gh-groups-field">
+                        <label for="nombreGrupo">Nombre del grupo</label>
+                        <input type="text"
+                               id="nombreGrupo"
+                               required
+                               maxlength="50"
+                               placeholder="Ej. 10TIEVND-G2"
+                               autocomplete="off">
+                        <div class="invalid-feedback">
+                            Escribe el nombre del grupo.
+                        </div>
+                    </div>
+
+                    <div class="gh-groups-field">
+                        <label for="carrera">Carrera</label>
+                        <select id="carrera" required>
+                            <option value="">Selecciona una carrera</option>
+                            <option value="TSU en Tecnologías de la Información">
+                                TSU en Tecnologías de la Información
+                            </option>
+                            <option value="Ingeniería en Desarrollo y Gestión de Software">
+                                Ingeniería en Desarrollo y Gestión de Software
+                            </option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Selecciona una carrera.
+                        </div>
+                    </div>
+
+                    <div class="gh-groups-field">
+                        <label for="cuatrimestre">Cuatrimestre</label>
+                        <select id="cuatrimestre" required>
+                            <option value="">Selecciona el cuatrimestre</option>
+                            <option value="1">1.º cuatrimestre</option>
+                            <option value="2">2.º cuatrimestre</option>
+                            <option value="3">3.º cuatrimestre</option>
+                            <option value="4">4.º cuatrimestre</option>
+                            <option value="5">5.º cuatrimestre</option>
+                            <option value="6">6.º cuatrimestre</option>
+                            <option value="7">7.º cuatrimestre</option>
+                            <option value="8">8.º cuatrimestre</option>
+                            <option value="9">9.º cuatrimestre</option>
+                            <option value="10">10.º cuatrimestre</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Selecciona el cuatrimestre.
+                        </div>
+                    </div>
+
+                    <div class="gh-groups-field">
+                        <label for="cantidadAlumnos">Cantidad de alumnos</label>
+                        <input type="number"
+                               id="cantidadAlumnos"
+                               required
+                               min="1"
+                               step="1"
+                               placeholder="Ej. 25">
+                        <div class="invalid-feedback">
+                            Ingresa una cantidad válida de alumnos.
+                        </div>
+                    </div>
+
+                    <div class="gh-groups-time-grid">
+
+                        <div class="gh-groups-field">
+                            <label for="horaInicioPreferida">Hora de inicio</label>
+                            <input type="time"
+                                   id="horaInicioPreferida"
+                                   required
+                                   min="07:00"
+                                   max="20:00">
+                            <div class="invalid-feedback">
+                                Selecciona una hora válida.
+                            </div>
+                        </div>
+
+                        <div class="gh-groups-field">
+                            <label for="horaFinPreferida">Hora de fin</label>
+                            <input type="time"
+                                   id="horaFinPreferida"
+                                   required
+                                   min="08:00"
+                                   max="21:00">
+                            <div class="invalid-feedback">
+                                La hora debe ser posterior al inicio y no superar las 21:00.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="gh-groups-form-actions">
+                        <button type="submit"
+                                id="btnGuardar"
+                                class="gh-action-primary">
+                            Guardar grupo
+                        </button>
+
+                        <button type="button"
+                                id="btnCancelar"
+                                class="gh-action-secondary d-none">
+                            Cancelar
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- TABLA DE GRUPOS -->
+            <section class="gh-module-card gh-groups-list-card">
+
+                <div class="gh-module-list__heading">
+                    <div>
+                        <span class="gh-eyebrow">DIRECTORIO ACADÉMICO</span>
+                        <h2>Grupos registrados</h2>
+                        <p>Consulta y administra los grupos existentes.</p>
+                    </div>
+
+                    <button type="button"
+                            id="btnRecargar"
+                            class="gh-action-secondary">
+                        ↻ Recargar
+                    </button>
+                </div>
+
+                <!-- BUSCADOR -->
+                <div class="gh-groups-search">
+                    <span>⌕</span>
+                    <input id="txtFiltro"
+                           type="search"
+                           placeholder="Buscar por grupo o carrera..."
+                           aria-label="Buscar grupos">
+                </div>
+
+                <!-- TABLA -->
+                <div class="table-responsive gh-groups-table-wrapper">
+                    <table class="tabla-grupos">
+                        <thead>
+                            <tr>
+                                <th>Grupo</th>
+                                <th>Carrera</th>
+                                <th>Cuatrimestre</th>
+                                <th>Alumnos</th>
+                                <th>Horario preferido</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaGrupos"></tbody>
+                    </table>
+                </div>
+
+                <div id="sinResultados"
+                     class="gh-groups-empty d-none">
+                    <span>▤</span>
+                    <strong>No se encontraron grupos</strong>
+                    <p>Intenta con otro nombre o carrera.</p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="gh-footer">
+            Gestor de Horarios · Tecnologías de la Información
+        </footer>
+
+    </main>
+
+    <!-- MODAL DE ELIMINACIÓN -->
+    <div id="modalEliminar"
+         class="modal-personalizado d-none"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tituloEliminar">
+
+        <div class="modal-contenido">
+
+            <div class="modal-icono">
+                <span>!</span>
+            </div>
+
+            <h2 id="tituloEliminar">¿Eliminar grupo?</h2>
+
+            <p>Estás a punto de eliminar a:</p>
+
+            <strong id="nombreGrupoEliminar"></strong>
+
+            <p class="modal-advertencia">
+                Esta acción no se puede deshacer.
+            </p>
+
+            <div class="modal-acciones">
+                <button type="button" id="btnCancelarEliminar">
+                    Cancelar
+                </button>
+
+                <button type="button" id="btnConfirmarEliminar">
+                    Sí, eliminar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NOTIFICACIONES -->
+    <div id="notificacionPersonalizada"
+         class="notificacion-personalizada d-none"
+         role="status"
+         aria-live="polite">
+
+        <span id="iconoNotificacion"></span>
+        <span id="textoNotificacion"></span>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/auth.js"></script>
+    <script>
+                        if (typeof protegerPagina === "function") {
+                            protegerPagina();
+                        }
+    </script>
+
+    <script src="js/config.js"></script>
+    <script src="js/grupos.js"></script>
+
+</body>
+</html>

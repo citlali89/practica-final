@@ -1,0 +1,246 @@
+﻿
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <title>Materias | Gestor de Horarios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="gh-dashboard-page">
+
+    <aside class="gh-sidebar">
+        <a href="index.html" class="gh-sidebar__brand">
+            <span class="gh-sidebar__mark">GH</span>
+            <span>
+                <strong>Gestor de Horarios</strong>
+                <small>Tecnologías de la Información</small>
+            </span>
+        </a>
+
+        <div class="gh-sidebar__section">MENÚ PRINCIPAL</div>
+
+        <nav class="gh-nav">
+            <a href="index.html" class="gh-nav__link">
+                <span>▦</span> Panel principal
+            </a>
+
+            <a href="docente.html" class="gh-nav__link">
+                <span>♙</span> Docentes
+            </a>
+
+            <a href="grupos.html" class="gh-nav__link">
+                <span>▤</span> Grupos
+            </a>
+
+            <a href="materias.html" class="gh-nav__link active">
+                <span>▦</span> Materias
+            </a>
+
+            <a href="aulas.html" class="gh-nav__link">
+                <span>▦</span> Aulas
+            </a>
+
+            <!-- HORARIOS HABILITADO -->
+            <a href="horarios-grupo.html" class="gh-nav__link">
+                <span>◷</span> Horarios
+            </a>
+
+            <a href="empleados.html" class="gh-nav__link">
+                <span>♧</span> Empleados
+            </a>
+        </nav>
+
+        <div class="gh-sidebar__bottom">
+            <div class="gh-sidebar__user">
+                <div class="gh-avatar">GH</div>
+                <div>
+                    <strong id="usuarioNombre">Usuario</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+
+            <button class="gh-logout" type="button" onclick="cerrarSesion()">
+                ↪ Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <main class="gh-dashboard gh-module">
+
+        <header class="gh-topbar">
+            <div>
+                <span class="gh-eyebrow">GESTIÓN ACADÉMICA</span>
+                <h1>Gestión de materias</h1>
+            </div>
+
+            <div class="gh-topbar__profile">
+                <div class="gh-avatar gh-avatar--light">GH</div>
+                <span id="usuarioNombreTop">Usuario</span>
+            </div>
+        </header>
+
+        <section class="gh-module__intro">
+            <div>
+                <h2>Catálogo de materias</h2>
+                <p>Registra, consulta y administra las materias de las tres áreas de TIC.</p>
+            </div>
+            <div class="gh-module__intro-icon">▦</div>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="gh-module-card">
+
+            <div class="gh-module-card__heading">
+                <div>
+                    <span class="gh-eyebrow">REGISTRO ACADÉMICO</span>
+                    <h2 id="tituloFormulario">Registrar materia</h2>
+                    <p>Completa los datos para agregar una materia al catálogo.</p>
+                </div>
+            </div>
+
+            <form id="formMateria">
+                <input type="hidden" id="idMateria">
+
+                <div class="gh-module-form-grid">
+
+                    <div>
+                        <label for="nombreMateria">Nombre de la materia *</label>
+                        <input type="text"
+                               id="nombreMateria"
+                               maxlength="100"
+                               placeholder="Ej. Desarrollo Web"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="area">Área de TIC *</label>
+                        <select id="area" required>
+                            <option value="">Selecciona un área</option>
+                            <option value="Desarrollo de Software">Desarrollo de Software</option>
+                            <option value="Infraestructura de Redes Digitales">Infraestructura de Redes Digitales</option>
+                            <option value="Entornos Virtuales y Negocios Digitales">Entornos Virtuales y Negocios Digitales</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cuatrimestre">Cuatrimestre *</label>
+                        <select id="cuatrimestre" required>
+                            <option value="">Selecciona el cuatrimestre</option>
+                            <option value="1">1.º cuatrimestre</option>
+                            <option value="2">2.º cuatrimestre</option>
+                            <option value="3">3.º cuatrimestre</option>
+                            <option value="4">4.º cuatrimestre</option>
+                            <option value="5">5.º cuatrimestre</option>
+                            <option value="6">6.º cuatrimestre</option>
+                            <option value="7">7.º cuatrimestre</option>
+                            <option value="8">8.º cuatrimestre</option>
+                            <option value="9">9.º cuatrimestre</option>
+                            <option value="10">10.º cuatrimestre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="horasSemanales">Horas semanales *</label>
+                        <input type="number"
+                               id="horasSemanales"
+                               min="1"
+                               max="40"
+                               step="1"
+                               placeholder="Ej. 5"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="requiereLaboratorio">¿Requiere laboratorio? *</label>
+                        <select id="requiereLaboratorio" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="false">No</option>
+                            <option value="true">Sí</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="gh-module-actions">
+                    <button type="submit" id="btnGuardar" class="gh-action-primary">
+                        Guardar materia
+                    </button>
+
+                    <button type="button"
+                            id="btnCancelar"
+                            class="gh-action-secondary"
+                            hidden>
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+
+            <div id="mensaje" class="gh-module-message"></div>
+        </section>
+
+        <!-- DIRECTORIO -->
+        <section class="gh-module-card gh-module-list">
+
+            <div class="gh-module-list__heading">
+                <div>
+                    <span class="gh-eyebrow">DIRECTORIO ACADÉMICO</span>
+                    <h2>Materias registradas</h2>
+                    <p>Consulta y administra las materias existentes.</p>
+                </div>
+
+                <button type="button"
+                        id="btnActualizar"
+                        class="gh-action-secondary">
+                    ↻ Actualizar lista
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="gh-docente-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Materia</th>
+                            <th>Área</th>
+                            <th>Cuatrimestre</th>
+                            <th>Horas semanales</th>
+                            <th>Laboratorio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaMaterias">
+                        <tr>
+                            <td colspan="7">Cargando materias...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="gh-footer">
+            Gestor de Horarios · Tecnologías de la Información
+        </footer>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+                protegerPagina();
+                mostrarUsuario("usuarioNombre");
+                mostrarUsuario("usuarioNombreTop");
+    </script>
+
+    <script src="/js/materias.js"></script>
+
+</body>
+</html>

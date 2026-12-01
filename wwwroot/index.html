@@ -1,0 +1,287 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+
+    <title>Panel principal | Gestor de Horarios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="gh-dashboard-page">
+
+    <aside class="gh-sidebar">
+
+        <a href="index.html" class="gh-sidebar__brand">
+            <span class="gh-sidebar__mark">GH</span>
+            <span>
+                <strong>Gestor de Horarios</strong>
+                <small>Tecnologías de la Información</small>
+            </span>
+        </a>
+
+        <div class="gh-sidebar__section">MENÚ PRINCIPAL</div>
+
+        <nav class="gh-nav">
+
+            <a href="index.html" class="gh-nav__link active">
+                <span>▦</span> Panel principal
+            </a>
+
+            <a href="docente.html" class="gh-nav__link">
+                <span>♙</span> Docentes
+            </a>
+
+            <a href="grupos.html" class="gh-nav__link">
+                <span>▤</span> Grupos
+            </a>
+
+            <a href="materias.html" class="gh-nav__link active">
+                <span>▦</span> Materias
+            </a>
+
+            <a href="aulas.html" class="gh-nav__link">
+                <span>▦</span> Aulas
+            </a>
+
+            <a href="horarios-grupo.html" class="gh-nav__link">
+                <span>◷</span> Horarios
+            </a>
+
+            <a href="usuarios.html" class="gh-nav__link">
+                <span>♧</span> Administrar accesos
+            </a>
+
+        </nav>
+
+        <div class="gh-sidebar__bottom">
+
+            <div class="gh-sidebar__user">
+                <div class="gh-avatar">GH</div>
+                <div>
+                    <strong id="usuarioNombre">Usuario</strong>
+                    <small id="usuarioRol">Usuario</small>
+                </div>
+            </div>
+
+            <button class="gh-logout" onclick="cerrarSesion()">
+                ↪ Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="gh-dashboard">
+
+        <header class="gh-topbar">
+            <div>
+                <span class="gh-eyebrow">GESTIÓN ACADÉMICA</span>
+                <h1>Panel principal</h1>
+            </div>
+
+            <div class="gh-topbar__profile">
+                <div class="gh-avatar gh-avatar--light">GH</div>
+                <span id="usuarioNombreTop">Usuario</span>
+            </div>
+        </header>
+
+        <section class="gh-welcome">
+            <div>
+                <span class="gh-welcome__tag">GESTOR DE HORARIOS</span>
+
+                <h2>
+                    ¡Bienvenido,
+                    <span id="usuarioBienvenida">usuario</span>!
+                </h2>
+
+                <p id="mensajeBienvenida">
+                    Administra la información académica y organiza los horarios desde un solo lugar.
+                </p>
+            </div>
+
+            <div class="gh-welcome__icon">▦</div>
+        </section>
+
+        <section class="gh-section">
+
+            <div class="gh-section__heading">
+                <div>
+                    <h2>Resumen del sistema</h2>
+                    <p>Acceso rápido a las principales áreas de gestión.</p>
+                </div>
+            </div>
+
+            <div class="gh-dashboard__cards">
+
+                <a href="docente.html" class="gh-stat-card">
+                    <div class="gh-stat-card__icon blue">♙</div>
+                    <span>Gestión académica</span>
+                    <strong>Docentes</strong>
+                    <small>Consultar y administrar docentes</small>
+                    <b>Ir al módulo →</b>
+                </a>
+
+                <a href="grupos.html" class="gh-stat-card">
+                    <div class="gh-stat-card__icon violet">▤</div>
+                    <span>Gestión académica</span>
+                    <strong>Grupos</strong>
+                    <small>Administración de grupos académicos</small>
+                    <b>Ir al módulo →</b>
+                </a>
+
+                <a href="materias.html" class="gh-stat-card">
+                    <div class="gh-stat-card__icon blue">▦</div>
+                    <span>Gestión académica</span>
+                    <strong>Materias</strong>
+                    <small>Consultar y administrar materias</small>
+                    <b>Ir al módulo →</b>
+                </a>
+
+                <a href="aulas.html" class="gh-stat-card">
+                    <div class="gh-stat-card__icon teal">▦</div>
+                    <span>Administración</span>
+                    <strong>Aulas</strong>
+                    <small>Consultar y administrar aulas y laboratorios</small>
+                    <b>Ir al módulo →</b>
+                </a>
+
+                <a href="horarios-grupo.html" class="gh-stat-card">
+                    <div class="gh-stat-card__icon orange">◷</div>
+                    <span>Organización</span>
+                    <strong>Horarios</strong>
+                    <small>Consulta y asignación de horarios</small>
+                    <b>Ir al módulo →</b>
+                </a>
+
+                <a href="usuarios.html" class="gh-stat-card">
+                    <div class="gh-stat-card__icon teal">♧</div>
+                    <span>Administración</span>
+                    <strong>Administrar accesos</strong>
+                    <small>Crear y administrar cuentas de usuario</small>
+                    <b>Ir al módulo →</b>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="gh-bottom-grid">
+
+            <div class="gh-info-card">
+                <div class="gh-info-card__heading">
+                    <h2>Estado del proyecto</h2>
+                    <span class="gh-status">En desarrollo</span>
+                </div>
+
+                <p>
+                    El sistema se encuentra en construcción.
+                    Los módulos se habilitarán conforme avance su implementación.
+                </p>
+
+                <div class="gh-progress">
+                    <span></span>
+                </div>
+
+                <small>Gestor de Horarios · UTTT</small>
+            </div>
+
+            <div class="gh-info-card gh-info-card--blue">
+                <div class="gh-info-card__heading">
+                    <h2>Acceso rápido</h2>
+                </div>
+
+                <p id="mensajeAcceso">
+                    Continúa administrando la información académica.
+                </p>
+
+                <a href="docente.html" class="gh-quick-link" id="accesoRapido">
+                    Administrar docentes <span>→</span>
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="gh-footer">
+            Gestor de Horarios · Tecnologías de la Información
+        </footer>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+
+    <script>
+                document.addEventListener("DOMContentLoaded", function () {
+
+                    protegerPagina();
+
+                    const usuario = obtenerUsuario();
+
+                    if (!usuario) return;
+
+                    const nombre = usuario.nombre || "Usuario";
+                    const rol = String(usuario.rol || "").trim().toLowerCase();
+
+                    document.getElementById("usuarioNombre").textContent = nombre;
+                    document.getElementById("usuarioNombreTop").textContent = nombre;
+                    document.getElementById("usuarioBienvenida").textContent = nombre;
+
+                    document.getElementById("usuarioRol").textContent =
+                        usuario.rol || "Usuario";
+
+                    // Permisos visuales por módulo
+                    const permisos = {
+                        "docente.html": ["secretaria"],
+                        "grupos.html": ["secretaria"],
+                        "materias.html": ["secretaria"],
+                        "aulas.html": ["secretaria"],
+                        "horarios-grupo.html": ["secretaria"],
+                        "usuarios.html": ["secretaria"]
+                    };
+
+                    document.querySelectorAll(
+                        ".gh-nav__link, .gh-stat-card"
+                    ).forEach(elemento => {
+
+                        const pagina = elemento.getAttribute("href");
+
+                        if (!pagina || !permisos[pagina]) return;
+
+                        const permitido = permisos[pagina].includes(rol);
+
+                        if (!permitido) {
+                            elemento.remove();
+                        }
+                    });
+
+                    // Personalización para docentes
+                    if (rol === "docente") {
+
+                        document.getElementById("mensajeBienvenida").textContent =
+                            "Consulta tu información académica y tus actividades docentes.";
+
+                        document.getElementById("mensajeAcceso").textContent =
+                            "Próximamente podrás consultar tus grupos y carga académica.";
+
+                        document.getElementById("accesoRapido").style.display = "none";
+                    }
+
+                    // Personalización para secretaría
+                    if (rol === "secretaria") {
+
+                        document.getElementById("mensajeBienvenida").textContent =
+                            "Organiza la información académica y administra los horarios.";
+                    }
+
+                });
+    </script>
+
+</body>
+</html>

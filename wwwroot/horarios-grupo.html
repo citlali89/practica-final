@@ -1,0 +1,170 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor de horarios | Gestor de Horarios</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="horarios-grupo.css">
+
+</head>
+<body>
+
+    <div class="gh-layout">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="gh-sidebar">
+            <div class="gh-sidebar__brand">
+                <span class="gh-brand-logo">GH</span>
+                <div>
+                    <strong>Gestor de Horarios</strong>
+                    <small>Tecnologías de la Información</small>
+                </div>
+            </div>
+
+            <div class="gh-sidebar__section">MENÚ PRINCIPAL</div>
+
+            <nav class="gh-nav">
+                <a href="index.html" class="gh-nav__link">
+                    <span>▦</span> Panel principal
+                </a>
+                <a href="docente.html" class="gh-nav__link">
+                    <span>♙</span> Docentes
+                </a>
+                <a href="grupos.html" class="gh-nav__link">
+                    <span>▤</span> Grupos
+                </a>
+                <a href="materias.html" class="gh-nav__link">
+                    <span>▦</span> Materias
+                </a>
+                <a href="horarios-grupo.html" class="gh-nav__link active">
+                    <span>◷</span> Horarios
+                </a>
+            </nav>
+
+            <div class="gh-sidebar__bottom">
+                <div class="gh-sidebar__user">
+                    <span class="gh-avatar">GH</span>
+                    <span>
+                        <strong id="nombreUsuario">Administrador</strong>
+                        <small>Administrador</small>
+                    </span>
+                </div>
+
+                <button type="button" class="gh-logout"
+                        onclick="cerrarSesion()">
+                    ↪ Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="gh-dashboard">
+
+            <header class="gh-topbar">
+                <div>
+                    <span class="gh-eyebrow">GESTIÓN ACADÉMICA</span>
+                    <h1>Constructor de horarios</h1>
+                </div>
+                <div class="gh-topbar__profile">
+                    <span class="gh-avatar gh-avatar--light">GH</span>
+                    <span id="nombreUsuarioTop">Administrador</span>
+                </div>
+            </header>
+
+            <section class="gh-module__intro">
+                <div>
+                    <span class="gh-eyebrow">GESTOR DE HORARIOS</span>
+                    <h2>Construye el horario de tu grupo</h2>
+                    <p>
+                        Organiza las materias de forma visual,
+                        arrastrando cada pieza a su horario.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SELECTOR DE GRUPO -->
+            <section class="gh-module-card hg-selector">
+                <div>
+                    <label for="grupoSeleccionado">Seleccionar grupo</label>
+                    <select id="grupoSeleccionado">
+                        <option value="">Cargando grupos...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Jornada</label>
+                    <strong>07:00 - 21:00</strong>
+                </div>
+            </section>
+
+            <!-- CONSTRUCTOR -->
+            <section class="hg-constructor">
+
+                <!-- MATERIAS DISPONIBLES -->
+                <aside class="gh-module-card hg-panel">
+                    <div class="gh-module-card__heading">
+                        <span class="gh-eyebrow">PIEZAS DISPONIBLES</span>
+                        <h2>Materias pendientes</h2>
+                        <p>Arrastra las materias al horario.</p>
+                    </div>
+
+                    <div id="listaMaterias" class="hg-materias">
+                        <p class="hg-vacio">
+                            Selecciona un grupo para consultar sus materias.
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- TABLERO -->
+                <section class="gh-module-card hg-tablero">
+                    <div class="gh-module-card__heading">
+                        <span class="gh-eyebrow">TABLERO SEMANAL</span>
+                        <h2>Distribución de clases</h2>
+                        <p>De lunes a viernes.</p>
+                    </div>
+
+                    <div class="hg-tabla-contenedor">
+                        <table id="tablaHorario" class="hg-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Hora</th>
+                                    <th>Lunes</th>
+                                    <th>Martes</th>
+                                    <th>Miércoles</th>
+                                    <th>Jueves</th>
+                                    <th>Viernes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoHorario">
+                                <!-- Se generarán las horas con JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="hg-acciones">
+                        <button type="button" class="btn btn-secondary"
+                                id="btnLimpiar">
+                            Limpiar tablero
+                        </button>
+
+                        <button type="button" class="btn btn-primary"
+                                id="btnGuardar">
+                            Guardar horario
+                        </button>
+                    </div>
+                </section>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/horarios-grupo.js"></script>
+
+ 
+
+</body>
+</html>

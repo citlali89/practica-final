@@ -1,0 +1,240 @@
+﻿
+/* =========================================
+   CONSTRUCTOR DE HORARIOS - GESTOR DE HORARIOS
+========================================= */
+
+.hg-selector {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding: 22px;
+}
+
+    .hg-selector > div {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        min-width: 220px;
+    }
+
+    .hg-selector label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+    }
+
+    .hg-selector select {
+        min-width: 260px;
+        padding: 12px;
+        border: 1px solid #dce3ed;
+        border-radius: 9px;
+        background: #fff;
+    }
+
+    .hg-selector strong {
+        padding: 12px;
+        border-radius: 9px;
+        background: #f1f5f9;
+        color: #334155;
+    }
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.hg-constructor {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.hg-panel,
+.hg-tablero {
+    min-width: 0;
+    padding: 22px;
+}
+
+.hg-materias {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* PIEZAS DE MATERIAS */
+
+.hg-pieza {
+    padding: 15px;
+    border: 1px solid #dbe3ef;
+    border-left: 4px solid #6476d9;
+    border-radius: 10px;
+    background: #f8faff;
+    cursor: grab;
+    transition: .2s ease;
+}
+
+    .hg-pieza:hover {
+        border-color: #6476d9;
+        background: #eef2ff;
+        transform: translateY(-2px);
+    }
+
+    .hg-pieza:active {
+        cursor: grabbing;
+    }
+
+    .hg-pieza strong {
+        display: block;
+        margin-bottom: 7px;
+        color: #263451;
+        font-size: 14px;
+    }
+
+    .hg-pieza small {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+/* TABLERO */
+
+.hg-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.hg-tabla {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: separate;
+    border-spacing: 4px;
+}
+
+    .hg-tabla th {
+        padding: 13px 8px;
+        background: #f1f5f9;
+        border-radius: 7px;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .hg-tabla td {
+        height: 48px;
+        min-width: 95px;
+        padding: 5px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #64748b;
+        font-size: 12px;
+        text-align: center;
+    }
+
+        .hg-tabla td:first-child {
+            min-width: 75px;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 700;
+        }
+
+.hg-celda {
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+    .hg-celda:hover {
+        border-color: #8191e8;
+        background: #eef2ff;
+    }
+
+    .hg-celda.hg-celda--objetivo {
+        border: 2px dashed #6476d9;
+        background: #eef2ff;
+    }
+
+    .hg-celda.hg-celda--ocupada {
+        background: #e9edff;
+        border-color: #a5b4fc;
+        color: #35449b;
+        font-weight: 600;
+    }
+
+.hg-materia-colocada {
+    display: block;
+    padding: 7px 4px;
+    border-radius: 5px;
+    background: #dce3ff;
+    color: #35449b;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* MENSAJES */
+
+.hg-vacio {
+    padding: 18px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 9px;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* BOTONES */
+
+.hg-acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+    .hg-acciones button {
+        padding: 11px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .hg-acciones .btn-primary {
+        background: #5368cc;
+        color: white;
+    }
+
+    .hg-acciones .btn-secondary {
+        background: #e9edf5;
+        color: #475569;
+    }
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .hg-constructor {
+        grid-template-columns: 1fr;
+    }
+
+    .hg-materias {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hg-materias {
+        grid-template-columns: 1fr;
+    }
+
+    .hg-selector {
+        align-items: stretch;
+    }
+
+        .hg-selector select {
+            min-width: 100%;
+        }
+}

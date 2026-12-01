@@ -1,0 +1,217 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <title>Administrar accesos | Gestor de Horarios</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="gh-dashboard-page">
+
+    <aside class="gh-sidebar">
+        <a href="index.html" class="gh-sidebar__brand">
+            <span class="gh-sidebar__mark">GH</span>
+            <span>
+                <strong>Gestor de Horarios</strong>
+                <small>Tecnologías de la Información</small>
+            </span>
+        </a>
+
+        <div class="gh-sidebar__section">MENÚ PRINCIPAL</div>
+
+        <nav class="gh-nav">
+            <a href="index.html" class="gh-nav__link">
+                <span>▦</span> Panel principal
+            </a>
+            <a href="docente.html" class="gh-nav__link">
+                <span>♙</span> Docentes
+            </a>
+            <a href="grupos.html" class="gh-nav__link">
+                <span>▤</span> Grupos
+            </a>
+            <a href="materias.html" class="gh-nav__link">
+                <span>▦</span> Materias
+            </a>
+            <a href="aulas.html" class="gh-nav__link">
+                <span>▦</span> Aulas
+            </a>
+            <a href="usuarios.html" class="gh-nav__link active">
+                <span>♧</span> Administrar accesos
+            </a>
+        </nav>
+
+        <div class="gh-sidebar__bottom">
+            <div class="gh-sidebar__user">
+                <div class="gh-avatar">GH</div>
+                <div>
+                    <strong id="usuarioNombre">Usuario</strong>
+                    <small id="usuarioRol">Secretaria</small>
+                </div>
+            </div>
+
+            <button class="gh-logout" type="button" onclick="cerrarSesion()">
+                ↪ Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <main class="gh-dashboard gh-module">
+
+        <header class="gh-topbar">
+            <div>
+                <span class="gh-eyebrow">GESTIÓN DEL SISTEMA</span>
+                <h1>Administrar accesos</h1>
+            </div>
+
+            <div class="gh-topbar__profile">
+                <div class="gh-avatar gh-avatar--light">GH</div>
+                <span id="usuarioNombreTop">Usuario</span>
+            </div>
+        </header>
+
+        <section class="gh-module__intro">
+            <div>
+                <h2>Cuentas de usuario</h2>
+                <p>Crea las cuentas de acceso para la secretaria y el personal docente.</p>
+            </div>
+            <div class="gh-module__intro-icon">♧</div>
+        </section>
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <section class="gh-module-card">
+            <div class="gh-module-card__heading">
+                <div>
+                    <span class="gh-eyebrow">NUEVA CUENTA</span>
+                    <h2>Registrar usuario</h2>
+                    <p>Completa los datos para generar una cuenta de acceso.</p>
+                </div>
+            </div>
+
+            <form id="formUsuario">
+
+                <div class="gh-module-form-grid">
+
+                    <div>
+                        <label for="rol">Tipo de usuario *</label>
+                        <select id="rol" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Secretaria">Secretaria</option>
+                            <option value="Docente">Docente</option>
+                        </select>
+                    </div>
+
+                    <div id="contenedorDocente" hidden>
+                        <label for="idDocente">Seleccionar docente *</label>
+                        <select id="idDocente">
+                            <option value="">Cargando docentes...</option>
+                        </select>
+                    </div>
+
+                    <div id="contenedorNombre">
+                        <label for="nombreCompleto">Nombre completo *</label>
+                        <input type="text" id="nombreCompleto"
+                               placeholder="Nombre y apellidos">
+                    </div>
+
+                    <div>
+                        <label for="correo">Correo electrónico *</label>
+                        <input type="email" id="correo"
+                               placeholder="usuario@ejemplo.com" required>
+                    </div>
+
+                    <div>
+                        <label for="password">Contraseña *</label>
+                        <input type="password" id="password"
+                               placeholder="Mínimo 8 caracteres" required
+                               minlength="8" maxlength="128">
+                    </div>
+
+                    <div>
+                        <label for="confirmarPassword">Confirmar contraseña *</label>
+                        <input type="password" id="confirmarPassword"
+                               placeholder="Repite la contraseña" required
+                               minlength="8" maxlength="128">
+                    </div>
+
+                </div>
+
+                <div class="gh-module-actions">
+                    <button type="submit" id="btnGuardar" class="gh-action-primary">
+                        Crear cuenta
+                    </button>
+
+                    <button type="reset" class="gh-action-secondary">
+                        Limpiar
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="mensajeUsuario" class="gh-module-message"></div>
+        </section>
+
+        <!-- TABLA DE USUARIOS -->
+        <section class="gh-module-card gh-module-list">
+
+            <div class="gh-module-list__heading">
+                <div>
+                    <span class="gh-eyebrow">DIRECTORIO</span>
+                    <h2>Cuentas registradas</h2>
+                    <p>Consulta las cuentas de acceso existentes en el sistema.</p>
+                </div>
+
+                <button type="button" id="btnActualizarUsuarios"
+                        class="gh-action-secondary">
+                    ↻ Actualizar lista
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="gh-docente-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre completo</th>
+                            <th>Correo</th>
+                            <th>Tipo de usuario</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+                        <tr>
+                            <td colspan="5">Cargando cuentas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="gh-footer">
+            Gestor de Horarios · Tecnologías de la Información
+        </footer>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+
+    <script>
+                protegerPagina();
+                mostrarUsuario("usuarioNombre");
+                mostrarUsuario("usuarioNombreTop");
+                mostrarRol("usuarioRol");
+    </script>
+
+    <script src="js/usuarios.js"></script>
+
+</body>
+</html>
